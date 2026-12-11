@@ -7,6 +7,7 @@
   "bugs": { "url": "https://github.com/patkusch/acta/issues" },
   "description": "A tamper-evident record of what an agent actually did — hash-chained, signed, anchored, and honest about what that does not prove.",
   "license": "MIT",
+  "keywords": ["ai-agents", "agent-safety", "audit-log", "hash-chain", "provenance", "tamper-evident"],
   "type": "module",
   "private": true,
   "bin": {
