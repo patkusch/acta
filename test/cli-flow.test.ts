@@ -196,3 +196,13 @@ test('serve refuses a port that is not a number from 1 to 65535, without a stack
     assert.doesNotMatch(r.err, /\n\s+at /);
   }
 });
+
+test('mcp refuses an --anchor-every that is not a whole number above 0, before recording anything', (t) => {
+  const dir = folder(t);
+  for (const every of ['abc', '0', '-2', '1.5']) {
+    const r = acta(dir, 'mcp', '--dir', 'ledger', '--anchor-every', every, '--', 'true');
+    assert.equal(r.status, 2, every);
+    assert.match(r.err, /--anchor-every must be a whole number above 0/);
+    assert.ok(!existsSync(join(dir, 'ledger', 'ledger.jsonl')), every);
+  }
+});

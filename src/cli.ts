@@ -361,6 +361,10 @@ switch (command) {
     const target = sep === -1 ? [] : argv.slice(sep + 1);
     if (target.length === 0) usage(2);
     const every = flag('--anchor-every');
+    if (every !== undefined && !(Number.isInteger(Number(every)) && Number(every) > 0)) {
+      console.error(`--anchor-every must be a whole number above 0, not ${JSON.stringify(every)}`);
+      process.exit(2);
+    }
     const anchorAppendTo = flag('--anchor-append-to');
     if (anchorAppendTo) {
       const support = appendOnlySupport();
