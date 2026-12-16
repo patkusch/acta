@@ -348,6 +348,7 @@ switch (command) {
     const { entries, problems } = readLedger(dir);
     for (const p of problems) console.log(`${RED}line ${p.line}: ${p.message}${OFF}`);
     for (const e of entries) console.log(describe(e));
+    if (problems.length > 0) process.exitCode = 1;
     break;
   }
 

@@ -176,3 +176,13 @@ test('verify --strict, --json and --git do not swallow the ledger folder that fo
   const shown = acta(dir, 'show', 'ledger');
   assert.match(shown.out, /wrote the plan/);
 });
+
+test('show exits 1 when there is no ledger or a line cannot be read', (t) => {
+  const dir = folder(t);
+  const missing = acta(dir, 'show', 'nothere');
+  assert.equal(missing.status, 1);
+  assert.match(missing.out, /no ledger\.jsonl/);
+  acta(dir, 'init', 'ledger');
+  step(dir, 'ledger', 'wrote the plan');
+  assert.equal(acta(dir, 'show', 'ledger').status, 0);
+});

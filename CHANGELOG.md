@@ -16,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 - Dependencies updated within their allowed ranges; TypeScript is now 5.9.
 - `acta verify --strict ledger` (or `--json`, `--git` before the folder) skipped `ledger` and checked `.acta` instead, so a sound ledger could be reported as TAMPERED. Flags that take no value no longer swallow the folder after them.
+- `acta show` printed "no ledger.jsonl" (or a line it could not read) in red but still exited 0. It now exits 1.
 
 ## [0.1.0] - 2026-09-02
 
