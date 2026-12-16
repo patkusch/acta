@@ -186,3 +186,13 @@ test('show exits 1 when there is no ledger or a line cannot be read', (t) => {
   step(dir, 'ledger', 'wrote the plan');
   assert.equal(acta(dir, 'show', 'ledger').status, 0);
 });
+
+test('serve refuses a port that is not a number from 1 to 65535, without a stack trace', (t) => {
+  const dir = folder(t);
+  for (const port of ['abc', '0', '70000']) {
+    const r = acta(dir, 'serve', '--port', port);
+    assert.equal(r.status, 2, port);
+    assert.match(r.err, /--port must be a whole number from 1 to 65535/);
+    assert.doesNotMatch(r.err, /\n\s+at /);
+  }
+});

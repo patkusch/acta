@@ -339,6 +339,10 @@ switch (command) {
 
   case 'serve': {
     const port = Number(flag('--port') ?? process.env.PORT ?? 8080);
+    if (!Number.isInteger(port) || port < 1 || port > 65535) {
+      console.error(`--port must be a whole number from 1 to 65535, not ${JSON.stringify(flag('--port') ?? process.env.PORT)}`);
+      process.exit(2);
+    }
     makeServer().listen(port, '0.0.0.0', () => console.log(`acta checker on :${port}`));
     break;
   }
