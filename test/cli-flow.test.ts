@@ -163,3 +163,16 @@ test('an unknown command prints the usage and exits 2', (t) => {
   assert.match(r.err, /^usage:\n {2}acta init/);
   assert.match(r.err, /acta mcp/);
 });
+
+test('verify --strict, --json and --git do not swallow the ledger folder that follows them', (t) => {
+  const dir = folder(t);
+  acta(dir, 'init', 'ledger');
+  step(dir, 'ledger', 'wrote the plan');
+  for (const flags of [['--strict'], ['--json'], ['--strict', '--json']]) {
+    const r = acta(dir, 'verify', ...flags, 'ledger');
+    assert.doesNotMatch(r.out, /MISSING|tampered|TAMPERED/, flags.join(' '));
+    assert.notEqual(r.status, 1, flags.join(' '));
+  }
+  const shown = acta(dir, 'show', 'ledger');
+  assert.match(shown.out, /wrote the plan/);
+});

@@ -50,10 +50,12 @@ function flag(name: string): string | undefined {
   return i === -1 ? undefined : argv[i + 1];
 }
 const has = (name: string) => argv.includes(name);
+/** Flags that stand alone. Every other `--flag` takes the word after it as its value. */
+const SWITCHES = new Set(['--git', '--strict', '--json', '--rekor', '--failed', '--close', '--resume', '--rotate-on-resume']);
 const positional = (): string | undefined => {
   for (let i = 1; i < argv.length; i++) {
     if (argv[i].startsWith('--')) {
-      i += 1;
+      if (!SWITCHES.has(argv[i].split('=')[0])) i += 1;
       continue;
     }
     return argv[i];
