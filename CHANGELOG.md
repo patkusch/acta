@@ -19,6 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `acta show` printed "no ledger.jsonl" (or a line it could not read) in red but still exited 0. It now exits 1.
 - `acta serve --port abc` crashed with a stack trace. A port that is not a whole number from 1 to 65535 is now refused with exit code 2.
 - `acta mcp --anchor-every abc` was accepted and then never wrote an anchor, so a session that was meant to be anchored was not. Any value that is not a whole number above 0 is now refused before anything is recorded.
+- `acta verify --witnesses` with a path that does not exist said the ledger "holds no records", which hid a typo in the path. It now says there is no file there.
 
 ## [0.1.0] - 2026-09-02
 

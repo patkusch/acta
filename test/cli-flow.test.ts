@@ -206,3 +206,11 @@ test('mcp refuses an --anchor-every that is not a whole number above 0, before r
     assert.ok(!existsSync(join(dir, 'ledger', 'ledger.jsonl')), every);
   }
 });
+
+test('verify --witnesses with a file that does not exist says so, not that it is empty', (t) => {
+  const dir = folder(t);
+  const r = acta(dir, 'verify', '--witnesses', 'no-such-witnesses.jsonl');
+  assert.equal(r.status, 3);
+  assert.match(r.err, /no witness ledger at .*no-such-witnesses\.jsonl/);
+  assert.doesNotMatch(r.out, /holds no records/);
+});

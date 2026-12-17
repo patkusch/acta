@@ -123,6 +123,10 @@ switch (command) {
       // A different question from the ledger's own verdict: not "is this
       // session intact" but "does GitHub still agree with everything I was
       // once told it holds". It needs no session directory.
+      if (!existsSync(resolve(witnessesPath))) {
+        console.error(`${RED}no witness ledger at ${resolve(witnessesPath)}${OFF}: check the path. Nothing was checked.`);
+        process.exit(3);
+      }
       const report = verifyWitnessLedger(resolve(witnessesPath));
       if (has('--json')) console.log(JSON.stringify(report, null, 2));
       else printWitnessLedger(report, resolve(witnessesPath));
