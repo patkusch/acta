@@ -26,6 +26,6 @@
     "typescript": "~5.9.3"
   },
   "dependencies": {
-    "@noble/curves": "2.4.0"
+    "@noble/curves": "2.5.0"
   }
 }
